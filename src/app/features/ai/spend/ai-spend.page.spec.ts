@@ -168,6 +168,24 @@ describe('AiSpendPage', () => {
     expect(textOf(find('spend-lost', row('m-azure-speech')))).toBe('—');
   });
 
+  it('names no money for losses nothing billed (timeouts), and $0 for billed ones at a zero price', async () => {
+    const body = spendResponse();
+    body.models[1].lost = { attempts: 14, billed: 0, unpriced: 0, cost: [] };
+    body.totals.lost = {
+      attempts: 3,
+      billed: 1,
+      unpriced: 0,
+      cost: [{ amount: '0.000000', currency: 'USD' }],
+    };
+    (await open()).flush(body);
+    await stable();
+
+    expect(textOf(find('spend-lost', row('m-gemini')))).toBe('— attempts 14');
+    expect(textOf(find('kpi-lost'))).toBe(
+      'lost on failed attempts: $0.00 (3), not charged to payers',
+    );
+  });
+
   it('says there were no failed attempts', async () => {
     const body = spendResponse();
     body.totals.lost = { attempts: 0, billed: 0, unpriced: 0, cost: [] };

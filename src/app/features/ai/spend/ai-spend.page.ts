@@ -509,12 +509,14 @@ export class AiSpendPage {
   }
 
   /**
-   * USD the failed attempts cost (plan 96). A loss with no money in USD — timeouts that billed
-   * nothing — is $0.00 only when nothing billed lacks a price; otherwise its money is unknown.
+   * USD the failed attempts cost (plan 96). Zero shows as money only when some attempt came back
+   * billed and every billed one had a price: a timeout or a 503 carries no usage, so its money is
+   * unknown, not nothing — as with a call without a price.
    */
   protected lostCostOf(lost: LostFigures): string {
     if (lost.usdMicros > 0) return this.money(lost.usdMicros);
-    return lost.unpriced === 0 && lost.other.length === 0 ? this.money(0) : '—';
+    const allPriced = lost.billed > 0 && lost.unpriced === 0 && lost.other.length === 0;
+    return allPriced ? this.money(0) : '—';
   }
 
   protected isOpen(modelId: string): boolean {
