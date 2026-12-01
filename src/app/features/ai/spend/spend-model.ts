@@ -1,4 +1,5 @@
 import { CapabilitySpendDto } from '../../../api/ai/models/capability-spend-dto';
+import { LostSpendDto } from '../../../api/ai/models/lost-spend-dto';
 import { MoneyDto } from '../../../api/ai/models/money-dto';
 import { ModelSpendDto } from '../../../api/ai/models/model-spend-dto';
 import { PlatformSpendResponseDto } from '../../../api/ai/models/platform-spend-response-dto';
@@ -63,6 +64,42 @@ export function audioHours(ms: number): number {
   return Math.round((ms / 3_600_000) * 100) / 100;
 }
 
+/**
+ * The platform's loss (plan 96, П-20): failed attempts on calls' routes — a primary cut at the
+ * output limit before its fallback answered, a call no model served. Never charged to a payer, so
+ * never part of `usdMicros`.
+ */
+export interface LostFigures {
+  readonly attempts: number;
+  /** The provider answered and billed, the answer was refused. */
+  readonly billed: number;
+  /** Billed attempts on a model with no price: money unknown, not zero. */
+  readonly unpriced: number;
+  /** USD, micros. */
+  readonly usdMicros: number;
+  readonly other: readonly MoneyDto[];
+}
+
+export const NO_LOSS: LostFigures = {
+  attempts: 0,
+  billed: 0,
+  unpriced: 0,
+  usdMicros: 0,
+  other: [],
+};
+
+/** An older ai-service answers without `lost`: read as no loss rather than break the page. */
+export function lostFigures(dto: LostSpendDto | undefined): LostFigures {
+  if (!dto) return NO_LOSS;
+  return {
+    attempts: dto.attempts,
+    billed: dto.billed,
+    unpriced: dto.unpriced,
+    usdMicros: microsIn(dto.cost),
+    other: otherMoney(dto.cost),
+  };
+}
+
 /** The counters a model row and its capability rows share. */
 export interface SpendFigures {
   readonly calls: number;
@@ -81,6 +118,7 @@ export interface SpendFigures {
   readonly other: readonly MoneyDto[];
   /** Part of the period's USD total, 0–1; null when the period cost nothing in USD. */
   readonly share: number | null;
+  readonly lost: LostFigures;
 }
 
 export interface CapabilitySpendRow extends SpendFigures {
@@ -116,6 +154,7 @@ function figures(
     | 'audioMs'
     | 'characters'
     | 'cost'
+    | 'lost'
   >,
   totalUsd: number,
 ): SpendFigures {
@@ -134,6 +173,7 @@ function figures(
     usdMicros,
     other: otherMoney(dto.cost),
     share: totalUsd > 0 ? usdMicros / totalUsd : null,
+    lost: lostFigures(dto.lost),
   };
 }
 
@@ -172,6 +212,7 @@ export interface SpendTotals {
   readonly characters: number;
   readonly inputTokens: number;
   readonly outputTokens: number;
+  readonly lost: LostFigures;
 }
 
 export function spendTotals(spend: PlatformSpendResponseDto): SpendTotals {
@@ -191,6 +232,7 @@ export function spendTotals(spend: PlatformSpendResponseDto): SpendTotals {
     characters: t.characters,
     inputTokens: t.inputTokens,
     outputTokens: t.outputTokens,
+    lost: lostFigures(t.lost),
   };
 }
 

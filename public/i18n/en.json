@@ -1622,6 +1622,8 @@
       "kpi": {
         "cost": "Cost",
         "credits": "charged to payers: {{ credits }} credits",
+        "lost": "lost on failed attempts: {{ cost }} ({{ attempts }}), not charged to payers",
+        "lostNone": "No failed attempts.",
         "calls": "Calls",
         "callsDetail": "failed {{ failed }} · by the fallback {{ fallback }}",
         "unpriced": "Calls without a price",
@@ -1641,6 +1643,8 @@
         "audio": "Audio, h",
         "characters": "TTS characters",
         "cost": "Cost",
+        "lost": "Lost",
+        "lostHint": "Failed attempts of the model (cut, malformed, timed out) — paid by the platform, not in the cost",
         "share": "Share"
       },
       "byAgent": "{{ model }} by agent",
@@ -1653,6 +1657,7 @@
       "failedCalls": "failed {{ count }}",
       "fallbackCalls": "fallback {{ count }}",
       "unpricedCalls": "no price: {{ count }}",
+      "lostAttempts": "attempts {{ count }}",
       "daily": "Cost per day, USD",
       "chartEmpty": "Nothing priced in USD in this period.",
       "chartUsdOnly": "The chart shows USD only; other currencies are in the table.",
