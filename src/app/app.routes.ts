@@ -12,6 +12,8 @@ const SECTION_ROUTES: Partial<Record<NavSectionId, LoadChildren>> = {
   plans: () => import('./features/plans/plans.routes').then((m) => m.PLANS_ROUTES),
   ai: () => import('./features/ai/ai.routes').then((m) => m.AI_ROUTES),
   platform: () => import('./features/platform/platform.routes').then((m) => m.PLATFORM_ROUTES),
+  operations: () =>
+    import('./features/operations/operations.routes').then((m) => m.OPERATIONS_ROUTES),
 };
 
 /** A menu section: its feature routes, or the same lazy "coming soon" page for each. */

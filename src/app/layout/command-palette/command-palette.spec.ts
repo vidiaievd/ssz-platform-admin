@@ -160,6 +160,7 @@ describe('CommandPalette', () => {
       'Plans',
       'AI',
       'Platform',
+      'Service',
       'Audit log',
       'Payments',
     ]);
@@ -179,7 +180,16 @@ describe('CommandPalette', () => {
   it('filters sections locally and does not search schools for one letter', async () => {
     await hotkey();
     await type('a');
-    expect(labels()).toEqual(['AI', 'Audit log', 'Overview', 'Plans', 'Platform', 'Payments']);
+    // "Service" matches by its id, `operations`.
+    expect(labels()).toEqual([
+      'AI',
+      'Audit log',
+      'Overview',
+      'Plans',
+      'Platform',
+      'Service',
+      'Payments',
+    ]);
     expect(text('palette-hint')).toBe('Type at least 2 characters to find a school or a user.');
     http.expectNone((r) => r.url === SCHOOLS);
     http.expectNone((r) => r.url === USERS);
@@ -258,7 +268,7 @@ describe('CommandPalette', () => {
 
     await hotkey();
     expect(input()!.value).toBe('');
-    expect(labels()).toHaveLength(8);
+    expect(labels()).toHaveLength(9);
   });
 
   it('opens the schools list with the same search from "all results"', async () => {

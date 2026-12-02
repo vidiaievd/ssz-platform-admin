@@ -17,6 +17,7 @@ const LABELS: Record<string, string> = {
   plans: 'Abonnementer',
   ai: 'KI',
   platform: 'Plattform',
+  operations: 'Drift',
   audit: 'Logg',
   payments: 'Betalinger',
 };
@@ -56,6 +57,7 @@ describe('palette options', () => {
       'schools',
       'users',
       'plans',
+      'operations',
       'payments',
     ]);
   });

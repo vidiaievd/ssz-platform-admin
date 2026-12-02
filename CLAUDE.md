@@ -15,7 +15,7 @@ Backend: monorepo `ssz-platform`, reached through the nginx gateway (`/api/v1/..
 ## Status (plan 90, phases 1–8; phase 6 — users — on branch `feature/admin-users`)
 
 Built: runtime config, theme and language, sign-in with MFA, session and refresh, layout with guards, generated
-API clients (organization, subscription, ai, analytics, content, user-profile), Ctrl+K palette, schools list, the school
+API clients (organization, subscription, ai, analytics, content, user-profile, media, operations), Ctrl+K palette, schools list, the school
 card with six tabs (Overview, Members, Plan, AI & services, Journal, Danger zone), the reason dialog, the dashboard (KPIs,
 attention queue, seats KPI). Phase 4 added student seats («Места» column, `seats=near|over`, `GrantDialog` for
 `seats.students`). Phase 5 adds the lifecycle: the stored status `active / suspended / closed / purged` in the list filter,
@@ -56,7 +56,15 @@ level, 2FA, since when, who granted it (e-mail when still an admin, else id; boo
 one's own row. "Make administrator" / "Change level" / "Remove" on the user card overview (`super`, not one's own). Both use
 one `AdminLevelDialog` (the current level is not offered; a warning when the account has no 2FA yet — the panel asks for it at
 the first sign-in); the PUT answers an `AdminEntry`, so the card is read again and the list is reloaded.
-Sections other than Dashboard, Schools, Users, AI, Platform and Plans are a lazy "coming soon" page. Not run against a
+Plan 96, step 18 adds **Service** (`features/operations`, `/operations`, tabs in `operations-tabs.ts`: `jobs`, `erasures`, `exports`;
+unknown tab → `/operations/jobs`) over operations-service `admin/operations/*` (generated client `api/operations`). *Jobs* — one row per
+job of the contract's `OPS_JOBS` in the server's order (silent / never first, then failed), state from `jobHealth()` (`ops-model.ts`,
+which also copies `OPS_JOBS` for names — a job missing there keeps its row under its id), a row unfolds its runs (cursor, "more").
+*Erasure* — `?status=&page=&user=` in the URL; a row unfolds the services' reports; an id in the box opens one account (404 = the
+ledger never heard of it, said as such). *Exports* — `?user=<id>`, the box takes an id or a full e-mail (auth `admin/users?search=`,
+exact match only; a deleted account is found by id); `super` makes an extra archive through `ReasonDialog`; while a row is `pending` /
+`collecting` the list is read again every `EXPORTS_POLL_MS` (5 s, a DI token). The panel never gets an archive link.
+Sections other than Dashboard, Schools, Users, AI, Platform, Plans and Service are a lazy "coming soon" page. Not run against a
 live panel token yet (no `platform_admin` on dev; gateway answers were stubbed) — see the live checks in plan 90 §8.
 
 ## Layout of `src/app`
@@ -87,7 +95,7 @@ live panel token yet (no `platform_admin` on dev; gateway answers were stubbed) 
 - **Lists are batch-read.** One request per page for owners (`GET profiles?userIds=`) and one for plans
   (`accounts/lookup`); never a request per row. A failed side request shows "—" and "retry", the table stays.
 - **Generated clients.** `npm run api:gen` reads specs from the dev stand's service ports (organization :3002,
-  subscription :3011, ai :3010, analytics :3008, media :3004, content :3003, user-profile :3001), trims them to the operations the panel uses (`keep()` in `scripts/api-gen.mjs`),
+  subscription :3011, ai :3010, analytics :3008, media :3004, content :3003, user-profile :3001, operations :3012), trims them to the operations the panel uses (`keep()` in `scripts/api-gen.mjs`),
   and refuses to overwrite a client when nothing matched (stale image). Add a new operation to `keep()`, then regenerate.
   Auth is hand-written because its login answers are anonymous objects Swagger does not type.
 - **Every change has a reason.** Open `app-reason-dialog` from a button under `*appIfLevel` and pass the change as

@@ -79,6 +79,14 @@ const SERVICES = [
     keep: (_method, p) => p.startsWith('/api/v1/admin/media/'),
   },
   {
+    name: 'operations',
+    port: 3012,
+    prefix: 'Operations',
+    // The "Service" section (plan 96, step 18): jobs of every service, erasure of deleted accounts,
+    // a user's data archives and an extra one by `super`. Not the learner's own `me/data-export`.
+    keep: (_method, p) => p.startsWith('/api/v1/admin/operations/'),
+  },
+  {
     name: 'content',
     port: 3003,
     prefix: 'Content',

@@ -8,6 +8,7 @@ export const NAV_SECTION_IDS = [
   'plans',
   'ai',
   'platform',
+  'operations',
   'audit',
   'payments',
 ] as const;
@@ -34,6 +35,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
   { id: 'plans', path: 'plans', icon: 'pi pi-tags' },
   { id: 'ai', path: 'ai', icon: 'pi pi-microchip-ai' },
   { id: 'platform', path: 'platform', icon: 'pi pi-cog' },
+  { id: 'operations', path: 'operations', icon: 'pi pi-server' },
   { id: 'audit', path: 'audit', icon: 'pi pi-history' },
   { id: 'payments', path: 'payments', icon: 'pi pi-wallet' },
 ];

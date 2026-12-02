@@ -10,6 +10,7 @@
     "plans": "Plans",
     "ai": "AI",
     "platform": "Platform",
+    "operations": "Service",
     "audit": "Audit log",
     "payments": "Payments"
   },
@@ -55,6 +56,7 @@
     "plans": "Catalogue of plans and feature keys, versions and subscribers on each.",
     "ai": "Providers, models and prices, agent bindings, credit usage, eval runs.",
     "platform": "Token lifetimes and media cleanup.",
+    "operations": "Job reports of every service, erasure of deleted accounts, users' data archives.",
     "audit": "Every admin action across all services.",
     "payments": "Payments arrive with billing; until then plans are assigned by hand."
   },
@@ -673,7 +675,8 @@
         "user.unlocked": "Lockout lifted",
         "user.sessions_revoked": "Sessions ended",
         "user.mfa_reset": "Two-factor sign-in reset",
-        "user.deletion_cancelled": "Deletion request withdrawn"
+        "user.deletion_cancelled": "Deletion request withdrawn",
+        "data_export.requested": "Extra data archive requested"
       }
     },
     "allSeats": "All seat levels",
@@ -1835,6 +1838,251 @@
         "confirm": "Delete files",
         "checkedAt": "Your check of {{when}} found:",
         "warning": "Files are deleted from storage for good. The sweep counts again as it deletes, so the number may differ slightly from the check."
+      }
+    }
+  },
+  "operations": {
+    "tabsLabel": "Service tabs",
+    "tabs": {
+      "jobs": "Jobs",
+      "erasures": "Erasure",
+      "exports": "Data exports"
+    },
+    "refresh": "Refresh",
+    "more": "More",
+    "find": "Find",
+    "close": "Close",
+    "userIdPlaceholder": "User id (UUID)",
+    "userIdInvalid": "Type the account id — a UUID.",
+    "services": {
+      "auth": "Auth",
+      "user-profile": "Profiles",
+      "organization": "Organizations",
+      "content": "Content",
+      "learning": "Learning",
+      "exercise-engine": "Exercise engine",
+      "media": "Media",
+      "notification": "Notifications",
+      "analytics": "Analytics",
+      "scheduling": "Scheduling",
+      "ai": "AI",
+      "subscription": "Subscriptions",
+      "operations": "Service"
+    },
+    "triggers": {
+      "timer": "timer",
+      "admin": "administrator",
+      "operator": "operator"
+    },
+    "modes": {
+      "dry_run": "check only",
+      "apply": "applied"
+    },
+    "outcomes": {
+      "ok": "done",
+      "failed": "failed",
+      "skipped": "skipped"
+    },
+    "period": {
+      "hourly": "every hour",
+      "daily": "every day",
+      "everyHours": "every {{n}} h",
+      "everyMinutes": "every {{n}} min",
+      "everyDays": "every {{n}} days"
+    },
+    "health": {
+      "never": "never reported",
+      "silent": "silent",
+      "failed": "failed",
+      "skipped": "skipped",
+      "ok": "working"
+    },
+    "jobs": {
+      "title": "Jobs",
+      "intro": "Timers of every service as they report themselves. A job is silent when nothing came for three of its periods. Jobs are run and set up in their own services — nothing here starts one.",
+      "failed": "Could not read the jobs.",
+      "attention": "Needs a look: {{count}}",
+      "allFine": "All jobs report",
+      "generatedAt": "Read {{when}}",
+      "never": "never",
+      "history": "History",
+      "historyFailed": "Could not read the history.",
+      "historyCaption": "Runs of the job, newest first",
+      "noRuns": "No runs in the last 90 days.",
+      "quiet": "nothing changed",
+      "columns": {
+        "job": "Job",
+        "every": "Expected",
+        "state": "State",
+        "lastRun": "Last run",
+        "lastFailure": "Last failure",
+        "failures7d": "Failures, 7 d"
+      },
+      "runs": {
+        "started": "Started",
+        "trigger": "Started by",
+        "duration": "Took",
+        "summary": "Result",
+        "outcome": "Outcome"
+      },
+      "names": {
+        "account_purge": {
+          "title": "Account erasure",
+          "what": "Erases accounts whose 30-day deletion period has ended."
+        },
+        "school_lifecycle": {
+          "title": "School lifecycle",
+          "what": "Closes suspended schools and purges closed ones when their terms run out; sends purge reminders."
+        },
+        "content_cleanup": {
+          "title": "Content cleanup",
+          "what": "Finishes interrupted school purges and deletes retired courses nothing holds any more."
+        },
+        "content_share_expiry": {
+          "title": "Share expiry",
+          "what": "Revokes material shares past their end."
+        },
+        "sound_session_sweep": {
+          "title": "Abandoned pronunciation sessions",
+          "what": "Hands in pronunciation sessions the learner left."
+        },
+        "ai_verdict_term": {
+          "title": "Model verdict term",
+          "what": "Closes school work whose provisional model verdict ran out of term."
+        },
+        "orphan_recordings": {
+          "title": "Orphan recordings",
+          "what": "Learners' recordings no attempt points at."
+        },
+        "superseded_narrations": {
+          "title": "Replaced narrations",
+          "what": "Lesson narrations replaced by a newer one."
+        },
+        "abandoned_uploads": {
+          "title": "Abandoned uploads",
+          "what": "Uploads that were started and never finished."
+        },
+        "orphan_content": {
+          "title": "Orphan content files",
+          "what": "Content files no material points at."
+        },
+        "lesson_reminders": {
+          "title": "Lesson reminders",
+          "what": "Tells learners about tomorrow's lessons."
+        },
+        "review_digest": {
+          "title": "Review digest",
+          "what": "Tells teachers about work waiting for review."
+        },
+        "review_term_warning": {
+          "title": "Review term warning",
+          "what": "Warns teachers that a model verdict is about to count by itself."
+        },
+        "alert_escalation": {
+          "title": "Alert escalation",
+          "what": "Escalates overload and vacancy alerts left unanswered; raises alerts for lessons without a substitute."
+        },
+        "entitlement_refresh": {
+          "title": "Entitlement refresh",
+          "what": "Ends expired subscriptions and grants and sends payers their rights again."
+        },
+        "quota_reconcile": {
+          "title": "Quota reconciliation",
+          "what": "Raises AI quota counters to what the call ledger says was spent."
+        },
+        "ledger_spool_drain": {
+          "title": "Ledger spool",
+          "what": "Moves AI call records kept aside while the database was away into it."
+        },
+        "data_export_cleanup": {
+          "title": "Data archive upkeep",
+          "what": "Expires old archives and picks up collections a restart cut off."
+        }
+      }
+    },
+    "erasures": {
+      "title": "Erasure of deleted accounts",
+      "intro": "Every deleted account and which services confirmed its erasure. Nothing here erases or retries — a silent service is chased in that service.",
+      "failed": "Could not read the erasures.",
+      "detailFailed": "Could not read this account's erasure.",
+      "notFound": "The ledger has never heard of this account: it was not deleted, or was deleted before the ledger started.",
+      "detailCaption": "Erasure reports by service",
+      "filterLabel": "Status",
+      "all": "All",
+      "account": "Account",
+      "findLabel": "Find an account by id",
+      "status": {
+        "overdue": "overdue",
+        "pending": "in progress",
+        "complete": "complete"
+      },
+      "overdueAfter": "Overdue = some service is still silent {{hours}} h after the deletion.",
+      "empty": "No deleted accounts here.",
+      "completedAt": "complete {{when}}",
+      "reportedOf": "{{reported}} of {{expected}} services confirmed",
+      "services": "Services",
+      "waiting": "waiting",
+      "outcomes": {
+        "erased": "erased",
+        "nothing_to_erase": "nothing held"
+      },
+      "columns": {
+        "user": "Account",
+        "status": "Status",
+        "deletedAt": "Deleted",
+        "reported": "Confirmed",
+        "missing": "Still silent",
+        "service": "Service",
+        "outcome": "Report",
+        "removed": "Removed",
+        "erasedAt": "Erased"
+      }
+    },
+    "exports": {
+      "title": "Data exports",
+      "intro": "A user's archive requests for the last 90 days. The archive reaches only the user — by a letter and on their «Security» screen; the panel never gets a link.",
+      "findLabel": "Find a user by id or e-mail",
+      "findPlaceholder": "Account id or full e-mail",
+      "noUser": "Find a user to see their archives.",
+      "openCard": "User card",
+      "failed": "Could not read the archives.",
+      "empty": "No archive requests in the last 90 days.",
+      "problems": {
+        "invalid": "Type an account id (UUID) or a full e-mail.",
+        "noAccount": "No account with this e-mail. A deleted account is found by its id only.",
+        "failed": "Could not search the accounts. Try again."
+      },
+      "trigger": {
+        "user": "the user",
+        "admin": "support"
+      },
+      "status": {
+        "pending": "waiting",
+        "collecting": "collecting",
+        "ready": "ready",
+        "failed": "failed",
+        "expired": "expired"
+      },
+      "failure": {
+        "sections_missing": "a service did not answer",
+        "archive_not_stored": "the archive was not stored",
+        "interrupted": "interrupted"
+      },
+      "columns": {
+        "requested": "Requested",
+        "by": "By",
+        "status": "Status",
+        "finished": "Finished",
+        "expires": "Link works until",
+        "size": "Size",
+        "files": "Files"
+      },
+      "request": {
+        "open": "Make an extra archive",
+        "title": "Extra data archive",
+        "confirm": "Make the archive",
+        "note": "Past the user's 30-day limit, and not counted against it. The user gets the letter and downloads the archive themselves; you will not get a link.",
+        "done": "Archive requested {{when}}. The user gets a letter when it is ready."
       }
     }
   }
