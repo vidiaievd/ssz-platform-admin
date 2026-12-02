@@ -17,6 +17,7 @@ const zero = {
   characters: 0,
   cost: [],
   credits: '0',
+  lost: { attempts: 0, billed: 0, unpriced: 0, cost: [] },
 };
 
 export function capabilitySpend(
@@ -90,12 +91,20 @@ export const gemini = modelSpend('m-gemini', 'Gemini Flash', {
   cacheReadTokens: 4_000,
   cost: [{ amount: '0.169562', currency: 'USD' }],
   credits: '30',
+  // Two answers cut at the output limit (billed) and two timeouts, before the fallback answered.
+  lost: { attempts: 4, billed: 2, unpriced: 0, cost: [{ amount: '0.002000', currency: 'USD' }] },
   boundTo: [{ capability: 'student_assist', role: 'primary' }],
   byCapability: [
     capabilitySpend('student_assist', {
       calls: 40,
       unpricedCalls: 5,
       cost: [{ amount: '0.169562', currency: 'USD' }],
+      lost: {
+        attempts: 4,
+        billed: 2,
+        unpriced: 0,
+        cost: [{ amount: '0.002000', currency: 'USD' }],
+      },
     }),
   ],
 });
@@ -122,6 +131,12 @@ export function spendResponse(models: ModelSpendDto[] = [speech, gemini, whisper
       characters: 0,
       cost: [{ amount: '0.655796', currency: 'USD' }],
       credits: '150',
+      lost: {
+        attempts: 4,
+        billed: 2,
+        unpriced: 0,
+        cost: [{ amount: '0.002000', currency: 'USD' }],
+      },
     },
     models,
     daily: [

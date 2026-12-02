@@ -3,6 +3,7 @@ import { AiApiConfiguration } from '../../api/ai/ai-api-configuration';
 import { AnalyticsApiConfiguration } from '../../api/analytics/analytics-api-configuration';
 import { ContentApiConfiguration } from '../../api/content/content-api-configuration';
 import { MediaApiConfiguration } from '../../api/media/media-api-configuration';
+import { OperationsApiConfiguration } from '../../api/operations/operations-api-configuration';
 import { OrganizationApiConfiguration } from '../../api/organization/organization-api-configuration';
 import { SubscriptionApiConfiguration } from '../../api/subscription/subscription-api-configuration';
 import { UserProfileApiConfiguration } from '../../api/user-profile/user-profile-api-configuration';
@@ -18,6 +19,7 @@ const CLIENT_CONFIGURATIONS = [
   AnalyticsApiConfiguration,
   ContentApiConfiguration,
   MediaApiConfiguration,
+  OperationsApiConfiguration,
   OrganizationApiConfiguration,
   SubscriptionApiConfiguration,
   UserProfileApiConfiguration,

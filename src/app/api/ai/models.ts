@@ -27,6 +27,7 @@ export type { EvalRunsDto } from './models/eval-runs-dto';
 export type { EvalRunSummaryDto } from './models/eval-run-summary-dto';
 export type { GroundedTotalsDto } from './models/grounded-totals-dto';
 export type { KeySeekingTotalsDto } from './models/key-seeking-totals-dto';
+export type { LostSpendDto } from './models/lost-spend-dto';
 export type { ModelFeaturesDto } from './models/model-features-dto';
 export type { ModelPriceResponseDto } from './models/model-price-response-dto';
 export type { ModelResponseDto } from './models/model-response-dto';

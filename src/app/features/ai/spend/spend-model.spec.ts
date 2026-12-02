@@ -2,7 +2,9 @@ import { gemini, modelSpend, spendResponse, speech, whisper } from './spend-fixt
 import {
   MAX_CHART_SERIES,
   audioHours,
+  NO_LOSS,
   formatMoney,
+  lostFigures,
   microsIn,
   modelSpendRows,
   spendChart,
@@ -107,5 +109,48 @@ describe('spend model', () => {
     const body = spendResponse();
     body.totals.cost = [...body.totals.cost, { amount: '2.000000', currency: 'EUR' }];
     expect(spendChart(body).otherCurrency).toBe(true);
+  });
+
+  describe('lost attempts (plan 96)', () => {
+    it('keeps the loss apart from the cost, per model, per agent and in the totals', () => {
+      const body = spendResponse();
+      const rows = modelSpendRows(body);
+      const geminiRow = rows.find((r) => r.modelId === 'm-gemini')!;
+      expect(geminiRow.usdMicros).toBe(169_562);
+      expect(geminiRow.lost).toEqual({
+        attempts: 4,
+        billed: 2,
+        unpriced: 0,
+        usdMicros: 2_000,
+        other: [],
+      });
+      expect(geminiRow.byCapability[0].lost.attempts).toBe(4);
+      expect(rows.find((r) => r.modelId === 'm-whisper')!.lost).toEqual(NO_LOSS);
+
+      const totals = spendTotals(body);
+      expect(totals.usdMicros).toBe(655_796);
+      expect(totals.lost).toMatchObject({ attempts: 4, billed: 2, usdMicros: 2_000 });
+    });
+
+    it('keeps another currency apart, and reads an answer without `lost` as no loss', () => {
+      expect(
+        lostFigures({
+          attempts: 2,
+          billed: 2,
+          unpriced: 1,
+          cost: [
+            { amount: '0.000100', currency: 'USD' },
+            { amount: '0.500000', currency: 'EUR' },
+          ],
+        }),
+      ).toEqual({
+        attempts: 2,
+        billed: 2,
+        unpriced: 1,
+        usdMicros: 100,
+        other: [{ amount: '0.500000', currency: 'EUR' }],
+      });
+      expect(lostFigures(undefined)).toEqual(NO_LOSS);
+    });
   });
 });

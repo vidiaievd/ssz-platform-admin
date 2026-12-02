@@ -10,6 +10,7 @@
     "plans": "Abonnementer",
     "ai": "KI",
     "platform": "Plattform",
+    "operations": "Drift",
     "audit": "Logg",
     "payments": "Betalinger"
   },
@@ -55,6 +56,7 @@
     "plans": "Katalog over abonnementer og funksjonsnøkler, versjoner og antall abonnenter på hver.",
     "ai": "Leverandører, modeller og priser, agentkoblinger, kredittforbruk, eval-kjøringer.",
     "platform": "Levetid for tokener og opprydding i media.",
+    "operations": "Rapporter fra tjenestenes jobber, sletting av slettede kontoer, brukernes dataarkiver.",
     "audit": "Alle admin-handlinger i alle tjenester.",
     "payments": "Betalinger kommer med fakturering; inntil da tildeles abonnementer manuelt."
   },
@@ -673,7 +675,8 @@
         "user.unlocked": "Låsing opphevet",
         "user.sessions_revoked": "Økter avsluttet",
         "user.mfa_reset": "Tofaktorinnlogging tilbakestilt",
-        "user.deletion_cancelled": "Sletteforespørsel trukket"
+        "user.deletion_cancelled": "Sletteforespørsel trukket",
+        "data_export.requested": "Ekstra dataarkiv bestilt"
       }
     },
     "allSeats": "Alle plassnivåer",
@@ -1622,6 +1625,8 @@
       "kpi": {
         "cost": "Kostnad",
         "credits": "belastet betalerne: {{ credits }} kreditter",
+        "lost": "tapt på mislykkede forsøk: {{ cost }} ({{ attempts }}), ikke belastet betalerne",
+        "lostNone": "Ingen mislykkede forsøk.",
         "calls": "Kall",
         "callsDetail": "feilet {{ failed }} · av reservemodellen {{ fallback }}",
         "unpriced": "Kall uten pris",
@@ -1641,6 +1646,8 @@
         "audio": "Lyd, t",
         "characters": "TTS-tegn",
         "cost": "Kostnad",
+        "lost": "Tap",
+        "lostHint": "Modellens mislykkede forsøk (avkortet, ugyldig, tidsavbrudd) — betalt av plattformen, ikke med i kostnaden",
         "share": "Andel"
       },
       "byAgent": "{{ model }} per agent",
@@ -1653,6 +1660,7 @@
       "failedCalls": "feilet {{ count }}",
       "fallbackCalls": "reserve {{ count }}",
       "unpricedCalls": "uten pris: {{ count }}",
+      "lostAttempts": "forsøk {{ count }}",
       "daily": "Kostnad per dag, USD",
       "chartEmpty": "Ingenting priset i USD i denne perioden.",
       "chartUsdOnly": "Diagrammet viser bare USD; andre valutaer står i tabellen.",
@@ -1830,6 +1838,251 @@
         "confirm": "Slett filer",
         "checkedAt": "Sjekken din fra {{when}} fant:",
         "warning": "Filene slettes fra lagringen for godt. Gjennomgangen teller på nytt mens den sletter, så tallet kan avvike litt fra sjekken."
+      }
+    }
+  },
+  "operations": {
+    "tabsLabel": "Faner for drift",
+    "tabs": {
+      "jobs": "Jobber",
+      "erasures": "Sletting",
+      "exports": "Dataeksport"
+    },
+    "refresh": "Oppdater",
+    "more": "Flere",
+    "find": "Finn",
+    "close": "Lukk",
+    "userIdPlaceholder": "Bruker-id (UUID)",
+    "userIdInvalid": "Skriv kontoens id — en UUID.",
+    "services": {
+      "auth": "Autentisering",
+      "user-profile": "Profiler",
+      "organization": "Organisasjoner",
+      "content": "Innhold",
+      "learning": "Læring",
+      "exercise-engine": "Oppgavemotor",
+      "media": "Media",
+      "notification": "Varsler",
+      "analytics": "Analyse",
+      "scheduling": "Timeplan",
+      "ai": "KI",
+      "subscription": "Abonnementer",
+      "operations": "Drift"
+    },
+    "triggers": {
+      "timer": "tidtaker",
+      "admin": "administrator",
+      "operator": "operatør"
+    },
+    "modes": {
+      "dry_run": "bare sjekk",
+      "apply": "utført"
+    },
+    "outcomes": {
+      "ok": "fullført",
+      "failed": "feilet",
+      "skipped": "hoppet over"
+    },
+    "period": {
+      "hourly": "hver time",
+      "daily": "hver dag",
+      "everyHours": "hver {{n}}. time",
+      "everyMinutes": "hvert {{n}}. min",
+      "everyDays": "hver {{n}}. dag"
+    },
+    "health": {
+      "never": "aldri rapportert",
+      "silent": "stille",
+      "failed": "feilet",
+      "skipped": "hoppet over",
+      "ok": "virker"
+    },
+    "jobs": {
+      "title": "Jobber",
+      "intro": "Tidtakerne i alle tjenester, slik de selv rapporterer. En jobb er stille når ingenting har kommet på tre perioder. Jobber kjøres og settes opp i sin egen tjeneste — herfra startes ingenting.",
+      "failed": "Kunne ikke lese jobbene.",
+      "attention": "Trenger et blikk: {{count}}",
+      "allFine": "Alle jobber rapporterer",
+      "generatedAt": "Lest {{when}}",
+      "never": "aldri",
+      "history": "Historikk",
+      "historyFailed": "Kunne ikke lese historikken.",
+      "historyCaption": "Kjøringer av jobben, nyeste først",
+      "noRuns": "Ingen kjøringer de siste 90 dagene.",
+      "quiet": "ingenting endret",
+      "columns": {
+        "job": "Jobb",
+        "every": "Forventet",
+        "state": "Tilstand",
+        "lastRun": "Siste kjøring",
+        "lastFailure": "Siste feil",
+        "failures7d": "Feil, 7 d"
+      },
+      "runs": {
+        "started": "Startet",
+        "trigger": "Startet av",
+        "duration": "Tok",
+        "summary": "Resultat",
+        "outcome": "Utfall"
+      },
+      "names": {
+        "account_purge": {
+          "title": "Sletting av kontoer",
+          "what": "Sletter kontoer der fristen på 30 dager er ute."
+        },
+        "school_lifecycle": {
+          "title": "Skolers livsløp",
+          "what": "Stenger suspenderte skoler og sletter stengte når fristene er ute; sender påminnelser."
+        },
+        "content_cleanup": {
+          "title": "Opprydding i innhold",
+          "what": "Fullfører avbrutte skolesletter og sletter utgåtte kurs som ingenting holder lenger."
+        },
+        "content_share_expiry": {
+          "title": "Utløp av deling",
+          "what": "Trekker tilbake delinger av materiell som har gått ut."
+        },
+        "sound_session_sweep": {
+          "title": "Forlatte uttaleøkter",
+          "what": "Leverer uttaleøkter eleven forlot."
+        },
+        "ai_verdict_term": {
+          "title": "Frist for modellens vurdering",
+          "what": "Lukker skolearbeid der modellens foreløpige vurdering har gått ut på tid."
+        },
+        "orphan_recordings": {
+          "title": "Foreldreløse opptak",
+          "what": "Elevopptak som ingen besvarelse peker på."
+        },
+        "superseded_narrations": {
+          "title": "Erstattet innlesing",
+          "what": "Innlesing av leksjoner som er erstattet av en nyere."
+        },
+        "abandoned_uploads": {
+          "title": "Forlatte opplastinger",
+          "what": "Opplastinger som ble startet og aldri fullført."
+        },
+        "orphan_content": {
+          "title": "Foreldreløse innholdsfiler",
+          "what": "Innholdsfiler som intet materiell peker på."
+        },
+        "lesson_reminders": {
+          "title": "Timepåminnelser",
+          "what": "Minner elever om morgendagens timer."
+        },
+        "review_digest": {
+          "title": "Vurderingsoversikt",
+          "what": "Forteller lærere om arbeid som venter på vurdering."
+        },
+        "review_term_warning": {
+          "title": "Varsel om vurderingsfrist",
+          "what": "Varsler lærere om at modellens vurdering snart teller av seg selv."
+        },
+        "alert_escalation": {
+          "title": "Eskalering av varsler",
+          "what": "Eskalerer ubesvarte varsler om overbelastning og ledige plasser; varsler om timer uten vikar."
+        },
+        "entitlement_refresh": {
+          "title": "Oppdatering av rettigheter",
+          "what": "Avslutter utløpte abonnementer og tildelinger og sender betalerne rettighetene på nytt."
+        },
+        "quota_reconcile": {
+          "title": "Avstemming av kvoter",
+          "what": "Løfter KI-kvotetellerne til det kallloggen sier er brukt."
+        },
+        "ledger_spool_drain": {
+          "title": "Kallloggens buffer",
+          "what": "Flytter KI-kall som ble lagt til side mens databasen var borte, inn i den."
+        },
+        "data_export_cleanup": {
+          "title": "Vedlikehold av arkiver",
+          "what": "Lar gamle arkiver utløpe og tar opp innsamlinger en omstart avbrøt."
+        }
+      }
+    },
+    "erasures": {
+      "title": "Sletting av slettede kontoer",
+      "intro": "Hver slettet konto og hvilke tjenester som har bekreftet slettingen. Ingenting slettes eller prøves på nytt her — en stille tjeneste følges opp i den tjenesten.",
+      "failed": "Kunne ikke lese slettingene.",
+      "detailFailed": "Kunne ikke lese slettingen av denne kontoen.",
+      "notFound": "Registeret kjenner ikke denne kontoen: den er ikke slettet, eller ble slettet før registeret startet.",
+      "detailCaption": "Rapporter om sletting per tjeneste",
+      "filterLabel": "Status",
+      "all": "Alle",
+      "account": "Konto",
+      "findLabel": "Finn en konto etter id",
+      "status": {
+        "overdue": "forsinket",
+        "pending": "pågår",
+        "complete": "fullført"
+      },
+      "overdueAfter": "Forsinket = en tjeneste er fortsatt stille {{hours}} t etter slettingen.",
+      "empty": "Ingen slettede kontoer her.",
+      "completedAt": "fullført {{when}}",
+      "reportedOf": "{{reported}} av {{expected}} tjenester har bekreftet",
+      "services": "Tjenester",
+      "waiting": "venter",
+      "outcomes": {
+        "erased": "slettet",
+        "nothing_to_erase": "ingenting lagret"
+      },
+      "columns": {
+        "user": "Konto",
+        "status": "Status",
+        "deletedAt": "Slettet",
+        "reported": "Bekreftet",
+        "missing": "Fortsatt stille",
+        "service": "Tjeneste",
+        "outcome": "Rapport",
+        "removed": "Fjernet",
+        "erasedAt": "Når"
+      }
+    },
+    "exports": {
+      "title": "Dataeksport",
+      "intro": "Brukerens forespørsler om dataarkiv de siste 90 dagene. Arkivet når bare brukeren — med en e-post og på skjermen «Sikkerhet»; panelet får aldri en lenke.",
+      "findLabel": "Finn en bruker etter id eller e-post",
+      "findPlaceholder": "Konto-id eller hele e-postadressen",
+      "noUser": "Finn en bruker for å se arkivene.",
+      "openCard": "Brukerkort",
+      "failed": "Kunne ikke lese arkivene.",
+      "empty": "Ingen forespørsler om arkiv de siste 90 dagene.",
+      "problems": {
+        "invalid": "Skriv en konto-id (UUID) eller hele e-postadressen.",
+        "noAccount": "Ingen konto med denne e-postadressen. En slettet konto finnes bare etter id.",
+        "failed": "Kunne ikke søke i kontoene. Prøv igjen."
+      },
+      "trigger": {
+        "user": "brukeren",
+        "admin": "support"
+      },
+      "status": {
+        "pending": "i kø",
+        "collecting": "samles",
+        "ready": "klar",
+        "failed": "feilet",
+        "expired": "utløpt"
+      },
+      "failure": {
+        "sections_missing": "en tjeneste svarte ikke",
+        "archive_not_stored": "arkivet ble ikke lagret",
+        "interrupted": "avbrutt"
+      },
+      "columns": {
+        "requested": "Bestilt",
+        "by": "Av",
+        "status": "Status",
+        "finished": "Ferdig",
+        "expires": "Lenken virker til",
+        "size": "Størrelse",
+        "files": "Filer"
+      },
+      "request": {
+        "open": "Lag et ekstra arkiv",
+        "title": "Ekstra dataarkiv",
+        "confirm": "Lag arkivet",
+        "note": "Utenom brukerens grense på 30 dager, og teller ikke mot den. Brukeren får e-posten og laster ned arkivet selv; du får ingen lenke.",
+        "done": "Arkivet er bestilt {{when}}. Brukeren får en e-post når det er klart."
       }
     }
   }

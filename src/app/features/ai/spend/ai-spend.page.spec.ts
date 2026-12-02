@@ -154,6 +154,47 @@ describe('AiSpendPage', () => {
     expect(textOf(find('spend-bound', idle))).toBe('fallback: voice_review');
   });
 
+  it('shows the platform’s loss on failed attempts beside the cost, never in it (plan 96)', async () => {
+    (await open()).flush(spendResponse());
+    await stable();
+
+    expect(textOf(find('kpi-value', find('kpi-cost')!))).toBe('$0.6558');
+    expect(textOf(find('kpi-lost'))).toBe(
+      'lost on failed attempts: $0.002 (4), not charged to payers',
+    );
+    const gem = row('m-gemini');
+    expect(textOf(find('spend-cost', gem))).toBe('$0.1696 no price: 5');
+    expect(textOf(find('spend-lost', gem))).toBe('$0.002 attempts 4');
+    expect(textOf(find('spend-lost', row('m-azure-speech')))).toBe('—');
+  });
+
+  it('names no money for losses nothing billed (timeouts), and $0 for billed ones at a zero price', async () => {
+    const body = spendResponse();
+    body.models[1].lost = { attempts: 14, billed: 0, unpriced: 0, cost: [] };
+    body.totals.lost = {
+      attempts: 3,
+      billed: 1,
+      unpriced: 0,
+      cost: [{ amount: '0.000000', currency: 'USD' }],
+    };
+    (await open()).flush(body);
+    await stable();
+
+    expect(textOf(find('spend-lost', row('m-gemini')))).toBe('— attempts 14');
+    expect(textOf(find('kpi-lost'))).toBe(
+      'lost on failed attempts: $0.00 (3), not charged to payers',
+    );
+  });
+
+  it('says there were no failed attempts', async () => {
+    const body = spendResponse();
+    body.totals.lost = { attempts: 0, billed: 0, unpriced: 0, cost: [] };
+    (await open()).flush(body);
+    await stable();
+
+    expect(textOf(find('kpi-lost'))).toBe('No failed attempts.');
+  });
+
   it('unfolds a model by agent', async () => {
     (await open()).flush(spendResponse());
     await stable();

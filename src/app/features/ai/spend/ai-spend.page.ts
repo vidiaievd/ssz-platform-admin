@@ -11,7 +11,7 @@ import { AiSpendData } from './ai-spend.data';
 import { PayerSpendComponent } from './payer-spend';
 import { PayerSpendData } from './payer-spend.data';
 import { SpendChartComponent } from './spend-chart';
-import { MAIN_CURRENCY, SpendFigures, audioHours, formatMoney } from './spend-model';
+import { LostFigures, MAIN_CURRENCY, SpendFigures, audioHours, formatMoney } from './spend-model';
 import { SPEND_PRESETS, SpendPreset, isValidRange, presetParams } from './spend-period';
 
 /**
@@ -19,6 +19,7 @@ import { SPEND_PRESETS, SpendPreset, isValidRange, presetParams } from './spend-
  * model in a period, from ai-service's call ledger. KPIs, a table per model (unfolds per agent),
  * and the cost per day stacked by model; below it (step 17) the credits charged per payer. Read
  * only. A call without a price is a warning, never a zero: its money is unknown, not nothing.
+ * Failed attempts (plan 96, П-20) are the platform's loss, shown beside the cost, never in it.
  */
 @Component({
   selector: 'app-ai-spend-page',
@@ -145,6 +146,25 @@ import { SPEND_PRESETS, SpendPreset, isValidRange, presetParams } from './spend-
                 <p class="text-muted-color text-xs">
                   {{ 'ai.spend.kpi.credits' | transloco: { credits: t.credits } }}
                 </p>
+                <p
+                  class="text-xs"
+                  [class]="
+                    t.lost.attempts > 0 ? 'text-red-600 dark:text-red-400' : 'text-muted-color'
+                  "
+                  data-testid="kpi-lost"
+                >
+                  @if (t.lost.attempts > 0) {
+                    {{
+                      'ai.spend.kpi.lost'
+                        | transloco: { cost: lostCostOf(t.lost), attempts: t.lost.attempts }
+                    }}
+                    @for (m of t.lost.other; track m.currency) {
+                      + {{ moneyOf(m.amount, m.currency) }}
+                    }
+                  } @else {
+                    {{ 'ai.spend.kpi.lostNone' | transloco }}
+                  }
+                </p>
               </article>
 
               <article
@@ -225,7 +245,7 @@ import { SPEND_PRESETS, SpendPreset, isValidRange, presetParams } from './spend-
             <p class="text-sm" data-testid="spend-empty">{{ 'ai.spend.empty' | transloco }}</p>
           } @else {
             <div class="relative overflow-x-auto">
-              <table class="w-full min-w-[60rem] text-sm" data-testid="spend-table">
+              <table class="w-full min-w-[66rem] text-sm" data-testid="spend-table">
                 <thead class="text-muted-color text-left">
                   <tr>
                     <th class="py-1 pr-4 font-medium">{{ 'ai.spend.col.model' | transloco }}</th>
@@ -247,6 +267,12 @@ import { SPEND_PRESETS, SpendPreset, isValidRange, presetParams } from './spend-
                     </th>
                     <th class="py-1 pr-4 text-right font-medium">
                       {{ 'ai.spend.col.cost' | transloco }}
+                    </th>
+                    <th
+                      class="py-1 pr-4 text-right font-medium"
+                      [attr.title]="'ai.spend.col.lostHint' | transloco"
+                    >
+                      {{ 'ai.spend.col.lost' | transloco }}
                     </th>
                     <th class="py-1 text-right font-medium">
                       {{ 'ai.spend.col.share' | transloco }}
@@ -391,6 +417,25 @@ import { SPEND_PRESETS, SpendPreset, isValidRange, presetParams } from './spend-
                 </div>
               }
             </td>
+            <td class="py-2 pr-4 text-right tabular-nums" data-testid="spend-lost">
+              @if (f.lost.attempts > 0) {
+                <span class="text-red-600 dark:text-red-400">{{ lostCostOf(f.lost) }}</span>
+                @for (m of f.lost.other; track m.currency) {
+                  <div class="text-xs">+ {{ moneyOf(m.amount, m.currency) }}</div>
+                }
+                <div class="text-muted-color text-xs">
+                  {{ 'ai.spend.lostAttempts' | transloco: { count: f.lost.attempts } }}
+                </div>
+                @if (f.lost.unpriced > 0) {
+                  <div class="text-xs text-amber-600 dark:text-amber-400">
+                    <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+                    {{ 'ai.spend.unpricedCalls' | transloco: { count: f.lost.unpriced } }}
+                  </div>
+                }
+              } @else {
+                —
+              }
+            </td>
             <td class="py-2 text-right tabular-nums" data-testid="spend-share">
               {{ f.share === null ? '—' : (f.share | percent: '1.0-1') }}
             </td>
@@ -460,6 +505,17 @@ export class AiSpendPage {
   protected costOf(f: SpendFigures): string {
     if (f.usdMicros > 0) return this.money(f.usdMicros);
     const allPriced = f.calls > 0 && f.unpricedCalls === 0 && f.other.length === 0;
+    return allPriced ? this.money(0) : '—';
+  }
+
+  /**
+   * USD the failed attempts cost (plan 96). Zero shows as money only when some attempt came back
+   * billed and every billed one had a price: a timeout or a 503 carries no usage, so its money is
+   * unknown, not nothing — as with a call without a price.
+   */
+  protected lostCostOf(lost: LostFigures): string {
+    if (lost.usdMicros > 0) return this.money(lost.usdMicros);
+    const allPriced = lost.billed > 0 && lost.unpriced === 0 && lost.other.length === 0;
     return allPriced ? this.money(0) : '—';
   }
 

@@ -35,6 +35,8 @@ export const KNOWN_ACTIONS = [
   'user.sessions_revoked',
   'user.mfa_reset',
   'user.deletion_cancelled',
+  // An extra data archive made by support (operations, plan 96, step 18).
+  'data_export.requested',
 ] as const;
 
 export function isKnownAction(action: string): boolean {
