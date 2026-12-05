@@ -65,6 +65,11 @@ describe('editorRows', () => {
     ]);
   });
 
+  it('offers the advisory review key to self-study plans only (plan 91, 1.8-91)', () => {
+    expect(editorRows('individual', []).some((r) => r.key === 'ai.review_advisory')).toBe(true);
+    expect(editorRows('workspace', []).some((r) => r.key === 'ai.review_advisory')).toBe(false);
+  });
+
   it('keeps a key the panel does not know, after the catalog, and sends it back as it was', () => {
     const unknown = feature('scheduling', null, true, { slots: 3 });
     const rows = editorRows('workspace', [unknown]);

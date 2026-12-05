@@ -26,6 +26,7 @@ export const SEATS_KEY = 'seats.students';
 export const FEATURE_KEYS: readonly FeatureKey[] = [
   { key: 'ai.review_draft', kind: 'ai_credits', limitNames: [] },
   { key: 'ai.review_direct', kind: 'ai_credits', limitNames: [] },
+  { key: 'ai.review_advisory', kind: 'ai_credits', limitNames: [], audience: 'individual' },
   { key: 'ai.student_assist', kind: 'ai_credits', limitNames: ['perLearnerMonthlyCredits'] },
   { key: 'ai.practice', kind: 'ai_credits', limitNames: ['perLearnerMonthlyCredits'] },
   { key: 'ai.authoring', kind: 'ai_credits', limitNames: [] },
