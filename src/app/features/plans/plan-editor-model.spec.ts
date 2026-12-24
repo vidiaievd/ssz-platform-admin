@@ -41,6 +41,7 @@ describe('editorRows', () => {
       'ai.voice_review',
       'ai.voice_review_pronunciation',
       'school.review_ai_policy',
+      'learning.speech_profile',
       'seats.students',
     ]);
     expect(rowOf(rows, 'ai.practice')).toMatchObject({

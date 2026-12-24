@@ -33,6 +33,7 @@ export const FEATURE_KEYS: readonly FeatureKey[] = [
   { key: 'ai.voice_review', kind: 'ai_credits', limitNames: [] },
   { key: 'ai.voice_review_pronunciation', kind: 'ai_credits', limitNames: [] },
   { key: 'school.review_ai_policy', kind: 'switch', limitNames: [] },
+  { key: 'learning.speech_profile', kind: 'switch', limitNames: [] },
   {
     key: SEATS_KEY,
     kind: 'seats',
