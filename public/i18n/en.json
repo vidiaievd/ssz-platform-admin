@@ -1,6 +1,7 @@
 {
   "app": {
-    "title": "SSZ admin panel"
+    "tag": "Admin",
+    "title": "Admin panel"
   },
   "nav": {
     "label": "Panel sections",
@@ -245,7 +246,7 @@
       "copyFailed": "The browser did not allow copying — download the file.",
       "saved": "I have saved the backup codes",
       "continue": "Continue",
-      "fileTitle": "SSZ admin panel backup codes",
+      "fileTitle": "Voxamica admin panel backup codes",
       "fileNote": "Each code works once. Keep this file somewhere safe."
     },
     "messages": {

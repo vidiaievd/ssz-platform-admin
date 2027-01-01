@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageSwitcher } from '../../layout/language-switcher';
+import { Logo } from '../../layout/logo';
 import { ThemeSwitcher } from '../../layout/theme-switcher';
 import { BackupCodesStep } from './backup-codes-step';
 import { LoginFlow } from './login-flow';
@@ -15,6 +16,7 @@ import { PasswordStep, PasswordSubmit } from './password-step';
   imports: [
     TranslocoPipe,
     LanguageSwitcher,
+    Logo,
     ThemeSwitcher,
     LoginMessageView,
     PasswordStep,
@@ -30,6 +32,7 @@ import { PasswordStep, PasswordSubmit } from './password-step';
         [attr.aria-busy]="flow.busy()"
       >
         <header class="flex flex-col gap-1">
+          <app-logo class="mb-4 h-8" />
           <p class="text-muted-color text-xs font-medium tracking-wide uppercase">
             {{ 'app.title' | transloco }}
           </p>

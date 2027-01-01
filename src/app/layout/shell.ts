@@ -8,6 +8,7 @@ import { SessionStore } from '../core/auth/session.store';
 import { CommandPalette } from './command-palette/command-palette';
 import { LanguageSwitcher } from './language-switcher';
 import { LevelBadge } from './level-badge';
+import { Logo } from './logo';
 import { NavMenu } from './nav-menu';
 import { ThemeSwitcher } from './theme-switcher';
 
@@ -25,22 +26,31 @@ import { ThemeSwitcher } from './theme-switcher';
     CommandPalette,
     LanguageSwitcher,
     LevelBadge,
+    Logo,
     NavMenu,
     ThemeSwitcher,
   ],
   template: `
     <div class="flex min-h-dvh">
       <aside class="border-border hidden w-60 shrink-0 flex-col border-r lg:flex">
-        <div class="flex h-14 items-center px-5 font-semibold">{{ 'app.title' | transloco }}</div>
+        <div class="flex h-14 items-center gap-2 px-5">
+          <app-logo />
+          <span class="text-muted-color text-xs font-medium">{{ 'app.tag' | transloco }}</span>
+        </div>
         <app-nav-menu />
       </aside>
 
       <p-drawer
         [(visible)]="menuOpen"
-        [header]="'app.title' | transloco"
         styleClass="!w-72"
         [ariaCloseLabel]="'shell.closeMenu' | transloco"
       >
+        <ng-template #header>
+          <div class="flex items-center gap-2">
+            <app-logo />
+            <span class="text-muted-color text-xs font-medium">{{ 'app.tag' | transloco }}</span>
+          </div>
+        </ng-template>
         <app-nav-menu (navigated)="menuOpen.set(false)" />
         <div class="mt-4 px-4 md:hidden">
           <app-language-switcher />
@@ -63,7 +73,7 @@ import { ThemeSwitcher } from './theme-switcher';
           >
             <i class="pi pi-bars" aria-hidden="true"></i>
           </button>
-          <span class="min-w-0 truncate font-semibold lg:hidden">{{ 'app.title' | transloco }}</span>
+          <app-logo class="lg:hidden" [markOnly]="true" />
           <app-command-palette class="ml-auto lg:ml-0" />
 
           <div class="flex shrink-0 items-center gap-2 lg:ml-auto">
