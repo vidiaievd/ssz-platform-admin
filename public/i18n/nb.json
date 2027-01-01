@@ -1,6 +1,7 @@
 {
   "app": {
-    "title": "SSZ-adminpanel"
+    "tag": "Admin",
+    "title": "Adminpanel"
   },
   "nav": {
     "label": "Seksjoner i panelet",
@@ -245,7 +246,7 @@
       "copyFailed": "Nettleseren tillot ikke kopiering – last ned filen.",
       "saved": "Jeg har lagret reservekodene",
       "continue": "Fortsett",
-      "fileTitle": "Reservekoder for SSZ-adminpanelet",
+      "fileTitle": "Reservekoder for adminpanelet til Voxamica",
       "fileNote": "Hver kode kan brukes én gang. Oppbevar filen et trygt sted."
     },
     "messages": {

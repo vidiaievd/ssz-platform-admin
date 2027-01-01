@@ -158,7 +158,7 @@ describe('LoginPage', () => {
       new Date('2026-11-09T12:00:00Z'),
     );
     expect(text.split('\n')).toEqual([
-      'SSZ admin panel backup codes',
+      'Voxamica admin panel backup codes',
       'admin@example.no',
       '2026-11-09',
       '',
